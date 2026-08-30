@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>172-2 Розклад</title>
+    <title>173-1 Розклад</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #090b10;
-            --surface: rgba(22, 27, 34, 0.75);
-            --surface-subtle: rgba(255, 255, 255, 0.03);
-            --neon: #c5f82a;
-            --neon-glow: rgba(197, 248, 42, 0.25);
-            --text-main: #f0f6fc;
-            --text-muted: #8b949e;
-            --border: rgba(255, 255, 255, 0.08);
-            --border-highlight: rgba(197, 248, 42, 0.3);
+            --bg: #f7f7f8;
+            --surface: #ffffff;
+            --surface-subtle: #f2f2f4;
+            --accent: #18181b;
+            --text-main: #18181b;
+            --text-muted: #71717a;
+            --border: #e4e4e7;
+            --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+            --shadow-nav: 0 8px 30px rgba(0, 0, 0, 0.08);
         }
 
         * {
@@ -35,8 +35,6 @@
 
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-            background: radial-gradient(circle at top, #141b24 0%, var(--bg) 60%);
-            background-attachment: fixed;
             color: var(--text-main);
             overflow-x: hidden;
             overflow-y: auto;
@@ -47,7 +45,7 @@
             width: 100%;
             max-width: 480px;
             margin: 0 auto;
-            padding: 20px 18px calc(100px + env(safe-area-inset-bottom, 0px));
+            padding: 24px 18px calc(105px + env(safe-area-inset-bottom, 0px));
             display: flex;
             flex-direction: column;
         }
@@ -56,32 +54,30 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             flex-shrink: 0;
         }
 
         h1 {
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 800;
-            letter-spacing: -0.5px;
-            background: linear-gradient(180deg, #fff 0%, #cbd5e1 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.6px;
+            color: var(--text-main);
         }
 
         .week-badge {
             display: flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 14px;
-            background: rgba(197, 248, 42, 0.08);
-            border: 1px solid var(--border-highlight);
-            box-shadow: 0 0 16px var(--neon-glow);
+            padding: 6px 12px;
+            background: #ffffff;
+            border: 1px solid var(--border);
             border-radius: 999px;
-            color: var(--neon);
+            color: var(--text-main);
             font-size: 11px;
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
             text-transform: uppercase;
         }
 
@@ -90,29 +86,26 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: var(--neon);
-            box-shadow: 0 0 8px var(--neon);
+            background: var(--text-main);
         }
 
         #schedule-list {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
         .para-card {
             background: var(--surface);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-radius: 22px;
-            padding: 20px;
+            border-radius: 18px;
+            padding: 18px;
             border: 1px solid var(--border);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            box-shadow: var(--shadow-card);
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(12px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -120,7 +113,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .para-meta-left {
@@ -130,58 +123,58 @@
         }
 
         .para-num {
-            color: var(--neon);
+            color: var(--text-main);
             font-size: 11px;
             font-weight: 800;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.5px;
         }
 
         .para-time {
             font-size: 11px;
             font-weight: 700;
-            color: #e2e8f0;
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2px 7px;
+            color: var(--text-muted);
+            background: var(--surface-subtle);
+            padding: 3px 8px;
             border-radius: 6px;
-            letter-spacing: 0.3px;
         }
 
         .para-type {
             font-size: 10px;
             font-weight: 700;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.05);
             padding: 3px 8px;
             border-radius: 6px;
-            color: var(--text-muted);
             text-transform: uppercase;
+            letter-spacing: 0.3px;
+            background: var(--surface-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border);
         }
 
         .para-name {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
-            line-height: 1.35;
+            line-height: 1.4;
             margin-bottom: 16px;
             color: var(--text-main);
         }
 
         .vd-item {
             background: var(--surface-subtle);
-            margin-top: 10px;
+            margin-top: 8px;
             padding: 12px;
             border-radius: 12px;
-            border-left: 3px solid var(--neon);
-            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent);
         }
 
         .vd-title {
             font-size: 14px;
             font-weight: 700;
-            color: #fff;
+            color: var(--text-main);
         }
 
         .vd-info {
             font-size: 12px;
+            font-weight: 600;
             color: var(--text-muted);
             margin-top: 3px;
         }
@@ -190,7 +183,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid var(--surface-subtle);
             padding-top: 14px;
         }
 
@@ -200,13 +193,14 @@
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-weight: 700;
             margin-bottom: 3px;
         }
 
         .detail-item span {
             font-size: 13px;
             font-weight: 600;
-            color: #e2e8f0;
+            color: var(--text-main);
         }
 
         .nav-bar {
@@ -216,15 +210,15 @@
             transform: translateX(-50%);
             width: calc(100% - 32px);
             max-width: 448px;
-            background: rgba(15, 20, 26, 0.88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border);
             border-radius: 20px;
             display: flex;
-            padding: 6px;
+            padding: 4px;
             gap: 4px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            box-shadow: var(--shadow-nav);
             z-index: 1000;
         }
 
@@ -235,15 +229,15 @@
             color: var(--text-muted);
             font-size: 13px;
             font-weight: 700;
-            border-radius: 14px;
+            border-radius: 16px;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.2s ease;
         }
 
         .nav-item.active {
-            color: #090b10;
-            background: var(--neon);
-            box-shadow: 0 0 16px var(--neon-glow);
+            color: #ffffff;
+            background: var(--accent);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         }
     </style>
 </head>
@@ -269,11 +263,10 @@
         const tg = window.Telegram?.WebApp;
         if (tg) {
             tg.expand();
-            tg.setHeaderColor?.('#090b10');
-            tg.setBackgroundColor?.('#090b10');
+            tg.setHeaderColor?.('#f7f7f8');
+            tg.setBackgroundColor?.('#f7f7f8');
         }
 
-        // Розклад дзвінків для кожної пари
         const lessonTimes = {
             1: "08:30 – 09:50",
             2: "10:00 – 11:20",
@@ -315,7 +308,7 @@
                 const timeStr = lessonTimes[l.num] || '';
 
                 let html = `
-                    <div class="para-card" style="animation-delay: ${index * 0.04}s">
+                    <div class="para-card" style="animation-delay: ${index * 0.03}s">
                         <div class="para-header">
                             <div class="para-meta-left">
                                 <span class="para-num">№${l.num}</span>
