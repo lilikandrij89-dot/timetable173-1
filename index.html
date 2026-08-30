@@ -10,15 +10,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #f7f7f8;
-            --surface: #ffffff;
-            --surface-subtle: #f2f2f4;
-            --accent: #18181b;
-            --text-main: #18181b;
-            --text-muted: #71717a;
-            --border: #e4e4e7;
-            --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
-            --shadow-nav: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --bg: #ece9e2;
+            --surface: #f9f8f5;
+            --surface-card: #ffffff;
+            --surface-subtle: #f0eee9;
+            --accent: #c25e2e;
+            --accent-soft: rgba(194, 94, 46, 0.12);
+            --text-main: #232220;
+            --text-muted: #7d7a74;
+            --border: #dfdbd2;
+            --border-card: #e8e5dc;
+            --shadow-card: 0 4px 16px rgba(45, 41, 38, 0.04), 0 1px 3px rgba(45, 41, 38, 0.03);
+            --shadow-nav: 0 12px 30px rgba(45, 41, 38, 0.12);
         }
 
         * {
@@ -35,6 +38,8 @@
 
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: radial-gradient(circle at 100% 0%, #f4f1ea 0%, var(--bg) 100%);
+            background-attachment: fixed;
             color: var(--text-main);
             overflow-x: hidden;
             overflow-y: auto;
@@ -54,7 +59,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             flex-shrink: 0;
         }
 
@@ -69,15 +74,15 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 12px;
-            background: #ffffff;
+            padding: 6px 14px;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 999px;
-            color: var(--text-main);
+            color: var(--accent);
             font-size: 11px;
             font-weight: 800;
-            letter-spacing: 0.3px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
             text-transform: uppercase;
         }
 
@@ -86,26 +91,26 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: var(--text-main);
+            background: var(--accent);
         }
 
         #schedule-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
         }
 
         .para-card {
-            background: var(--surface);
-            border-radius: 18px;
-            padding: 18px;
-            border: 1px solid var(--border);
+            background: var(--surface-card);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid var(--border-card);
             box-shadow: var(--shadow-card);
-            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -123,30 +128,31 @@
         }
 
         .para-num {
-            color: var(--text-main);
+            color: var(--accent);
             font-size: 11px;
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
         }
 
         .para-time {
             font-size: 11px;
             font-weight: 700;
-            color: var(--text-muted);
+            color: #55524c;
             background: var(--surface-subtle);
             padding: 3px 8px;
             border-radius: 6px;
+            letter-spacing: 0.2px;
         }
 
         .para-type {
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 800;
             padding: 3px 8px;
             border-radius: 6px;
             text-transform: uppercase;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.4px;
             background: var(--surface-subtle);
-            color: var(--text-main);
+            color: #55524c;
             border: 1px solid var(--border);
         }
 
@@ -160,7 +166,7 @@
 
         .vd-item {
             background: var(--surface-subtle);
-            margin-top: 8px;
+            margin-top: 10px;
             padding: 12px;
             border-radius: 12px;
             border-left: 3px solid var(--accent);
@@ -200,7 +206,7 @@
         .detail-item span {
             font-size: 13px;
             font-weight: 600;
-            color: var(--text-main);
+            color: #42403b;
         }
 
         .nav-bar {
@@ -210,13 +216,13 @@
             transform: translateX(-50%);
             width: calc(100% - 32px);
             max-width: 448px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(249, 248, 245, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--border);
             border-radius: 20px;
             display: flex;
-            padding: 4px;
+            padding: 5px;
             gap: 4px;
             box-shadow: var(--shadow-nav);
             z-index: 1000;
@@ -229,15 +235,15 @@
             color: var(--text-muted);
             font-size: 13px;
             font-weight: 700;
-            border-radius: 16px;
+            border-radius: 15px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .nav-item.active {
             color: #ffffff;
             background: var(--accent);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 14px rgba(194, 94, 46, 0.35);
         }
     </style>
 </head>
@@ -263,8 +269,8 @@
         const tg = window.Telegram?.WebApp;
         if (tg) {
             tg.expand();
-            tg.setHeaderColor?.('#f7f7f8');
-            tg.setBackgroundColor?.('#f7f7f8');
+            tg.setHeaderColor?.('#ece9e2');
+            tg.setBackgroundColor?.('#ece9e2');
         }
 
         const lessonTimes = {
@@ -308,7 +314,7 @@
                 const timeStr = lessonTimes[l.num] || '';
 
                 let html = `
-                    <div class="para-card" style="animation-delay: ${index * 0.03}s">
+                    <div class="para-card" style="animation-delay: ${index * 0.04}s">
                         <div class="para-header">
                             <div class="para-meta-left">
                                 <span class="para-num">№${l.num}</span>
