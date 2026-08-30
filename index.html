@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>172-2 Розклад</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090b10;
+            --surface: rgba(22, 27, 34, 0.75);
+            --surface-subtle: rgba(255, 255, 255, 0.03);
+            --neon: #c5f82a;
+            --neon-glow: rgba(197, 248, 42, 0.25);
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-highlight: rgba(197, 248, 42, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            background: var(--bg);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: radial-gradient(circle at top, #141b24 0%, var(--bg) 60%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px 18px calc(100px + env(safe-area-inset-bottom, 0px));
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(180deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .week-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(197, 248, 42, 0.08);
+            border: 1px solid var(--border-highlight);
+            box-shadow: 0 0 16px var(--neon-glow);
+            border-radius: 999px;
+            color: var(--neon);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .week-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--neon);
+            box-shadow: 0 0 8px var(--neon);
+        }
+
+        #schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .para-card {
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 22px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .para-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .para-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .para-num {
+            color: var(--neon);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .para-time {
+            font-size: 11px;
+            font-weight: 700;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 7px;
+            border-radius: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .para-type {
+            font-size: 10px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3px 8px;
+            border-radius: 6px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .para-name {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .vd-item {
+            background: var(--surface-subtle);
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            border-left: 3px solid var(--neon);
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .vd-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .vd-info {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .para-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .detail-item strong {
+            display: block;
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+
+        .detail-item span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .nav-bar {
+            position: fixed;
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 448px;
+            background: rgba(15, 20, 26, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            display: flex;
+            padding: 6px;
+            gap: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            flex: 1;
+            padding: 10px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-item.active {
+            color: #090b10;
+            background: var(--neon);
+            box-shadow: 0 0 16px var(--neon-glow);
+        }
+    </style>
+</head>
+<body>
+    <main id="app">
+        <header>
+            <h1 id="day-name">---</h1>
+            <div class="week-badge"><span id="week-text">... ТИЖДЕНЬ</span></div>
+        </header>
+        <div id="schedule-list"></div>
+    </main>
+
+    <nav class="nav-bar">
+        <div class="nav-item" onclick="changeDay(1, this)">ПН</div>
+        <div class="nav-item" onclick="changeDay(2, this)">ВТ</div>
+        <div class="nav-item" onclick="changeDay(3, this)">СР</div>
+        <div class="nav-item" onclick="changeDay(4, this)">ЧТ</div>
+        <div class="nav-item" onclick="changeDay(5, this)">ПТ</div>
+    </nav>
+
+    <script src="data.js"></script>
+    <script>
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+            tg.expand();
+            tg.setHeaderColor?.('#090b10');
+            tg.setBackgroundColor?.('#090b10');
+        }
+
+        // Розклад дзвінків для кожної пари
+        const lessonTimes = {
+            1: "08:30 – 09:50",
+            2: "10:00 – 11:20",
+            3: "11:40 – 13:00",
+            4: "13:10 – 14:30",
+            5: "14:40 – 16:00",
+            6: "16:10 – 17:30",
+            7: "17:40 – 19:00"
+        };
+
+        function getAcademicWeek() {
+            const startDate = new Date(2026, 7, 31); 
+            const now = new Date();
+
+            const diffTime = now.getTime() - startDate.getTime();
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays < 0) return 1;
+
+            const passedWeeks = Math.floor(diffDays / 7);
+            return (passedWeeks % 2 === 0) ? 1 : 2;
+        }
+
+        const currentWeek = getAcademicWeek();
+        document.getElementById('week-text').innerText = `${currentWeek}-Й ТИЖДЕНЬ`;
+
+        function renderSchedule(dayId) {
+            const day = timetableData[dayId];
+            if (!day) return;
+
+            document.getElementById('day-name').innerText = day.name;
+            const list = document.getElementById('schedule-list');
+            list.innerHTML = '';
+
+            day.lessons.forEach((l, index) => {
+                let lesson = (l.week1 || l.week2) ? (currentWeek === 1 ? l.week1 : l.week2) : l;
+                if (!lesson || lesson.name === "НЕМА") return;
+
+                const timeStr = lessonTimes[l.num] || '';
+
+                let html = `
+                    <div class="para-card" style="animation-delay: ${index * 0.04}s">
+                        <div class="para-header">
+                            <div class="para-meta-left">
+                                <span class="para-num">№${l.num}</span>
+                                ${timeStr ? `<span class="para-time">${timeStr}</span>` : ''}
+                            </div>
+                            <span class="para-type">${lesson.type || 'Пара'}</span>
+                        </div>
+                        <div class="para-name">${lesson.name}</div>`;
+
+                if (lesson.isVD) {
+                    lesson.choices.forEach(c => {
+                        html += `
+                            <div class="vd-item">
+                                <div class="vd-title">${c.title}</div>
+                                <div class="vd-info">${c.teacher || '---'} • ${c.room || '---'}</div>
+                            </div>`;
+                    });
+                } else {
+                    html += `
+                        <div class="para-details">
+                            <div class="detail-item"><strong>Викладач</strong><span>${lesson.teacher || '---'}</span></div>
+                            <div class="detail-item"><strong>Аудиторія</strong><span>${lesson.room || '---'}</span></div>
+                        </div>`;
+                }
+
+                html += `</div>`;
+                list.innerHTML += html;
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function changeDay(id, el) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+            renderSchedule(id);
+            if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        }
+
+        let today = new Date().getDay();
+        if (today === 0 || today === 6) today = 1;
+        const navItems = document.querySelectorAll('.nav-item');
+        if (navItems[today - 1]) {
+            changeDay(today, navItems[today - 1]);
+        }
+    </script>
+</body>
+</html>
